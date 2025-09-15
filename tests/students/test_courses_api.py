@@ -23,11 +23,10 @@ def test_course_list(api_client, course_factory):
 @pytest.mark.django_db
 def test_course_filter_by_id(api_client, course_factory):
     course1 = course_factory(name="Filter Me")
-    course_factory()  # второй курс
+    course_factory()
     url = f"/api/v1/courses/?id={course1.id}"
     response = api_client.get(url)
     assert response.status_code == 200
-    # твой API скорее отдаёт все курсы, фильтрация должна быть настроена на бэкенде!
     assert any(c["id"] == course1.id for c in response.data)
 
 @pytest.mark.django_db
